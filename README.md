@@ -33,4 +33,4 @@ MBA em Engenharia de Software, USP/ESALQ
 ### Contato
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/felipedac/)
-[![E-mail](https://img.shields.io/badge/E-mail-333333?style=for-the-badge&logo=gmail&logoColor=white)](mailto:felipe3660@gmail.com)
+[![E-mail](https://img.shields.io/badge/E--mail-333333?style=for-the-badge&logo=gmail&logoColor=white)](mailto:felipe3660@gmail.com)
