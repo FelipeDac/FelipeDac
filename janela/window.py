@@ -2,6 +2,7 @@ import base64
 import json
 import math
 import sys
+import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -15,6 +16,7 @@ from fontTools.ttLib import TTFont
 HERE = Path(__file__).parent
 LAT, LON = -29.684, -51.132
 TZ = timezone(timedelta(hours=-3))
+ATTEMPTS = 5
 SYNODIC = 29.530588853
 NEW_MOON = datetime(2000, 1, 6, 18, 14, tzinfo=timezone.utc)
 
@@ -266,9 +268,16 @@ def compose(moment, weather, quality=86):
 
 def fetch_weather():
     url = f"https://api.open-meteo.com/v1/forecast?latitude={LAT}&longitude={LON}&current=temperature_2m,weather_code,cloud_cover"
-    with urllib.request.urlopen(url, timeout=30) as response:
-        current = json.load(response)["current"]
-    return current["weather_code"], current["cloud_cover"], current["temperature_2m"]
+    for attempt in range(ATTEMPTS):
+        try:
+            with urllib.request.urlopen(url, timeout=20) as response:
+                current = json.load(response)["current"]
+            return current["weather_code"], current["cloud_cover"], current["temperature_2m"]
+        except (OSError, ValueError, KeyError) as error:
+            print(f"weather attempt {attempt + 1}/{ATTEMPTS} failed: {error}", file=sys.stderr)
+            if attempt == ATTEMPTS - 1:
+                raise
+            time.sleep(10 * 2 ** attempt)
 
 
 if __name__ == "__main__":
