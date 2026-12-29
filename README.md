@@ -8,16 +8,4 @@ No dia a dia: TypeScript, React, React Native, Fastify, FastAPI, Python e muito 
 
 [LinkedIn](https://www.linkedin.com/in/felipedac/) ou [e-mail](mailto:felipe3660@gmail.com), se quiser conversar.
 
-<details>
-<summary>Versões reprovadas deste README</summary>
-<br>
-
-**v1**, com lista de emojis e badges coloridos. Parecer: "meio NPC".
-
-**v2**, com sol synthwave e a stack escalada como banda. Parecer: "ficou até mais NPC que antes".
-
-**v3**, esta janela.
-
-</details>
-
 <sub>Foto original: Prefeitura de Novo Hamburgo, <a href="https://commons.wikimedia.org/wiki/File:Joaquim_Nabuco_DJI_0054_(53036083779).jpg">CC0</a>. Clima: <a href="https://open-meteo.com/">Open-Meteo</a>. <a href="./janela/window.py">Como funciona</a>.</sub>
